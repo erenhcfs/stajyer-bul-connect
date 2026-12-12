@@ -109,28 +109,26 @@ function ForumPage() {
         .toLocaleLowerCase("tr-TR")
         .replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ]+/gi, "-")
         .replace(/^-|-$/g, "")}-${Date.now().toString(36)}`;
-      const { data, error } = await supabase
-        .from("forum_topics")
-        .insert({
-          slug,
-          category_slug: topicCategory,
-          title: title.trim(),
-          body: body.trim(),
-          author_id: auth.user.id,
-          author_name: profile?.full_name || auth.user.email?.split("@")[0] || "StajyerBul üyesi",
-          author_avatar_url: profile?.avatar_url || null,
-          status: "pending",
-        })
-        .select("*")
-        .single();
+      const { error } = await supabase.from("forum_topics").insert({
+        slug,
+        category_slug: topicCategory,
+        title: title.trim(),
+        body: body.trim(),
+        author_id: auth.user.id,
+        author_name: profile?.full_name || auth.user.email?.split("@")[0] || "StajyerBul üyesi",
+        author_avatar_url: profile?.avatar_url || null,
+        status: "pending",
+      });
       if (error) throw error;
-      if (data) setTopics((items) => [data as ForumTopic, ...items]);
       setTitle("");
       setBody("");
       setShowComposer(false);
       setMessage("Konunuz moderasyon kuyruğuna alındı. Onaylandığında forumda yayınlanacak.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Konu oluşturulamadı.");
+      const details = error as { message?: string };
+      setMessage(
+        details.message || (error instanceof Error ? error.message : "Konu oluşturulamadı."),
+      );
     } finally {
       setSaving(false);
     }
