@@ -147,7 +147,7 @@ export async function handleAdminRequest(request) {
         const db = serviceClient();
         if (path === "/api/admin-data") {
             if (request.method === "GET") {
-                const [employers, candidates, listings, settings] = await Promise.all([
+                const [employers, candidates, listings, settings, forumTopics] = await Promise.all([
                     db
                         .from("profiles")
                         .select("*")
@@ -160,6 +160,7 @@ export async function handleAdminRequest(request) {
                         .order("created_at", { ascending: false }),
                     db.from("job_listings").select("*").order("created_at", { ascending: false }),
                     db.from("platform_settings").select("*").eq("id", true).single(),
+                    db.from("forum_topics").select("*").order("created_at", { ascending: false }),
                 ]);
                 if (employers.error)
                     throw employers.error;
@@ -167,6 +168,9 @@ export async function handleAdminRequest(request) {
                     throw candidates.error;
                 if (listings.error)
                     throw listings.error;
+                const forumMissing = forumTopics.error?.code === "PGRST205";
+                if (forumTopics.error && !forumMissing)
+                    throw forumTopics.error;
                 const settingsMissing = settings.error?.code === "PGRST205";
                 if (settings.error && !settingsMissing)
                     throw settings.error;
@@ -174,6 +178,7 @@ export async function handleAdminRequest(request) {
                     employers: employers.data,
                     candidates: candidates.data,
                     listings: listings.data,
+                    forum_topics: forumMissing ? [] : forumTopics.data,
                     settings: settings.data ||
                         {
                             candidate_approval_days: 10,
@@ -184,6 +189,23 @@ export async function handleAdminRequest(request) {
                 });
             }
             const body = (await request.json()) ?? {};
+            if (request.method === "PATCH" &&
+                body.resource === "forum_topic" &&
+                typeof body.id === "string" &&
+                /^[0-9a-f-]{36}$/i.test(body.id) &&
+                ["published", "rejected", "pending"].includes(body.status)) {
+                const { data, error } = await db
+                    .from("forum_topics")
+                    .update({ status: body.status, updated_at: new Date().toISOString() })
+                    .eq("id", body.id)
+                    .select("id,status")
+                    .single();
+                if (error?.code === "PGRST205")
+                    return json({ error: "Forum migrationı henüz çalıştırılmamış." }, 409);
+                if (error)
+                    throw error;
+                return json({ topic: data });
+            }
             if (request.method === "PATCH" && body.resource === "settings") {
                 const days = Number(body.candidate_approval_days);
                 const limit = Number(body.max_active_listings);
