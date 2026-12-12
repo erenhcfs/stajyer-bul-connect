@@ -66,10 +66,10 @@ function ProfilPage() {
   // Stajyer Form Alanları
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("İstanbul (Anadolu)");
+  const [city, setCity] = useState("");
   const [school, setSchool] = useState("");
   const [grade, setGrade] = useState("11. Sınıf");
-  const [department, setDepartment] = useState("CNC / Talaşlı Üretim");
+  const [department, setDepartment] = useState("");
   const [age, setAge] = useState<number>(18);
   const [skills, setSkills] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
@@ -119,10 +119,10 @@ function ProfilPage() {
         setUserRole(data.role === "isveren" ? "isveren" : "stajyer");
         setFullName(data.full_name || "");
         setPhone(data.phone || "");
-        setCity(data.city || data.location || "İstanbul (Anadolu)");
+        setCity(data.city || data.location || "");
         setSchool(data.school || "");
         setGrade(data.grade || "11. Sınıf");
-        setDepartment(data.department || "CNC / Talaşlı Üretim");
+        setDepartment(data.department || "");
         setAge(data.age || 18);
         setSkills(data.skills || "");
         setAvatarUrl(data.avatar_url || "");
@@ -213,6 +213,12 @@ function ProfilPage() {
       } = await supabase.auth.getUser();
       if (!user) {
         throw new Error("Oturumunuz sona erdi. Yeniden giriş yapın.");
+      }
+      if (!department.trim()) {
+        throw new Error("Bölüm / alan seçimi zorunludur.");
+      }
+      if (!city.trim()) {
+        throw new Error("Şehir / konum seçimi zorunludur.");
       }
 
       const profileData = {
@@ -511,8 +517,10 @@ function ProfilPage() {
                   <select
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
+                    required
                     className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm"
                   >
+                    <option value="">Bölüm / alan seçin</option>
                     {POPULAR_DEPARTMENTS.map((dept) => (
                       <option key={dept} value={dept}>
                         {dept}
@@ -545,8 +553,10 @@ function ProfilPage() {
                   <select
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
+                    required
                     className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm"
                   >
+                    <option value="">Şehir / konum seçin</option>
                     {TURKEY_CITIES.map((c) => (
                       <option key={c} value={c}>
                         {c}
