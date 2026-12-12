@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BlogYonetRouteImport } from './routes/blog-yonet'
 import { Route as EditorialPolitikaRouteImport } from './routes/editorial-politika'
+import { Route as ForumRouteImport } from './routes/forum'
 import { Route as GirisRouteImport } from './routes/giris'
 import { Route as GizlilikRouteImport } from './routes/gizlilik'
 import { Route as HakkimizdaRouteImport } from './routes/hakkimizda'
@@ -30,6 +31,7 @@ import { Route as StajyerBulRouteImport } from './routes/stajyer-bul'
 import { Route as YonetimRouteImport } from './routes/yonetim'
 import { Route as AraclarMesemMaasHesaplamaRouteImport } from './routes/araclar.mesem-maas-hesaplama'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as ForumSlugRouteImport } from './routes/forum_.$slug'
 import { Route as IlanlarSlugRouteImport } from './routes/ilanlar_.$slug'
 import { Route as YazarlarStajyerbulEditorleriRouteImport } from './routes/yazarlar.stajyerbul-editorleri'
 
@@ -51,6 +53,11 @@ const BlogYonetRoute = BlogYonetRouteImport.update({
 const EditorialPolitikaRoute = EditorialPolitikaRouteImport.update({
   id: '/editorial-politika',
   path: '/editorial-politika',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForumRoute = ForumRouteImport.update({
+  id: '/forum',
+  path: '/forum',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GirisRoute = GirisRouteImport.update({
@@ -139,6 +146,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForumSlugRoute = ForumSlugRouteImport.update({
+  id: '/forum_/$slug',
+  path: '/forum/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IlanlarSlugRoute = IlanlarSlugRouteImport.update({
   id: '/ilanlar_/$slug',
   path: '/ilanlar/$slug',
@@ -156,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRoute
   '/blog-yonet': typeof BlogYonetRoute
   '/editorial-politika': typeof EditorialPolitikaRoute
+  '/forum': typeof ForumRoute
   '/giris': typeof GirisRoute
   '/gizlilik': typeof GizlilikRoute
   '/hakkimizda': typeof HakkimizdaRoute
@@ -173,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/yonetim': typeof YonetimRoute
   '/araclar/mesem-maas-hesaplama': typeof AraclarMesemMaasHesaplamaRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/forum/$slug': typeof ForumSlugRoute
   '/ilanlar/$slug': typeof IlanlarSlugRoute
   '/yazarlar/stajyerbul-editorleri': typeof YazarlarStajyerbulEditorleriRoute
 }
@@ -181,6 +195,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRoute
   '/blog-yonet': typeof BlogYonetRoute
   '/editorial-politika': typeof EditorialPolitikaRoute
+  '/forum': typeof ForumRoute
   '/giris': typeof GirisRoute
   '/gizlilik': typeof GizlilikRoute
   '/hakkimizda': typeof HakkimizdaRoute
@@ -198,6 +213,7 @@ export interface FileRoutesByTo {
   '/yonetim': typeof YonetimRoute
   '/araclar/mesem-maas-hesaplama': typeof AraclarMesemMaasHesaplamaRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/forum/$slug': typeof ForumSlugRoute
   '/ilanlar/$slug': typeof IlanlarSlugRoute
   '/yazarlar/stajyerbul-editorleri': typeof YazarlarStajyerbulEditorleriRoute
 }
@@ -207,6 +223,7 @@ export interface FileRoutesById {
   '/blog': typeof BlogRoute
   '/blog-yonet': typeof BlogYonetRoute
   '/editorial-politika': typeof EditorialPolitikaRoute
+  '/forum': typeof ForumRoute
   '/giris': typeof GirisRoute
   '/gizlilik': typeof GizlilikRoute
   '/hakkimizda': typeof HakkimizdaRoute
@@ -224,6 +241,7 @@ export interface FileRoutesById {
   '/yonetim': typeof YonetimRoute
   '/araclar/mesem-maas-hesaplama': typeof AraclarMesemMaasHesaplamaRoute
   '/blog_/$slug': typeof BlogSlugRoute
+  '/forum_/$slug': typeof ForumSlugRoute
   '/ilanlar_/$slug': typeof IlanlarSlugRoute
   '/yazarlar/stajyerbul-editorleri': typeof YazarlarStajyerbulEditorleriRoute
 }
@@ -234,6 +252,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/blog-yonet'
     | '/editorial-politika'
+    | '/forum'
     | '/giris'
     | '/gizlilik'
     | '/hakkimizda'
@@ -251,6 +270,7 @@ export interface FileRouteTypes {
     | '/yonetim'
     | '/araclar/mesem-maas-hesaplama'
     | '/blog/$slug'
+    | '/forum/$slug'
     | '/ilanlar/$slug'
     | '/yazarlar/stajyerbul-editorleri'
   fileRoutesByTo: FileRoutesByTo
@@ -259,6 +279,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/blog-yonet'
     | '/editorial-politika'
+    | '/forum'
     | '/giris'
     | '/gizlilik'
     | '/hakkimizda'
@@ -276,6 +297,7 @@ export interface FileRouteTypes {
     | '/yonetim'
     | '/araclar/mesem-maas-hesaplama'
     | '/blog/$slug'
+    | '/forum/$slug'
     | '/ilanlar/$slug'
     | '/yazarlar/stajyerbul-editorleri'
   id:
@@ -284,6 +306,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/blog-yonet'
     | '/editorial-politika'
+    | '/forum'
     | '/giris'
     | '/gizlilik'
     | '/hakkimizda'
@@ -301,6 +324,7 @@ export interface FileRouteTypes {
     | '/yonetim'
     | '/araclar/mesem-maas-hesaplama'
     | '/blog_/$slug'
+    | '/forum_/$slug'
     | '/ilanlar_/$slug'
     | '/yazarlar/stajyerbul-editorleri'
   fileRoutesById: FileRoutesById
@@ -310,6 +334,7 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   BlogYonetRoute: typeof BlogYonetRoute
   EditorialPolitikaRoute: typeof EditorialPolitikaRoute
+  ForumRoute: typeof ForumRoute
   GirisRoute: typeof GirisRoute
   GizlilikRoute: typeof GizlilikRoute
   HakkimizdaRoute: typeof HakkimizdaRoute
@@ -327,6 +352,7 @@ export interface RootRouteChildren {
   YonetimRoute: typeof YonetimRoute
   AraclarMesemMaasHesaplamaRoute: typeof AraclarMesemMaasHesaplamaRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ForumSlugRoute: typeof ForumSlugRoute
   IlanlarSlugRoute: typeof IlanlarSlugRoute
   YazarlarStajyerbulEditorleriRoute: typeof YazarlarStajyerbulEditorleriRoute
 }
@@ -359,6 +385,13 @@ declare module '@tanstack/react-router' {
       path: '/editorial-politika'
       fullPath: '/editorial-politika'
       preLoaderRoute: typeof EditorialPolitikaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forum': {
+      id: '/forum'
+      path: '/forum'
+      fullPath: '/forum'
+      preLoaderRoute: typeof ForumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/giris': {
@@ -480,6 +513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forum_/$slug': {
+      id: '/forum_/$slug'
+      path: '/forum/$slug'
+      fullPath: '/forum/$slug'
+      preLoaderRoute: typeof ForumSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ilanlar_/$slug': {
       id: '/ilanlar_/$slug'
       path: '/ilanlar/$slug'
@@ -502,6 +542,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   BlogYonetRoute: BlogYonetRoute,
   EditorialPolitikaRoute: EditorialPolitikaRoute,
+  ForumRoute: ForumRoute,
   GirisRoute: GirisRoute,
   GizlilikRoute: GizlilikRoute,
   HakkimizdaRoute: HakkimizdaRoute,
@@ -519,6 +560,7 @@ const rootRouteChildren: RootRouteChildren = {
   YonetimRoute: YonetimRoute,
   AraclarMesemMaasHesaplamaRoute: AraclarMesemMaasHesaplamaRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ForumSlugRoute: ForumSlugRoute,
   IlanlarSlugRoute: IlanlarSlugRoute,
   YazarlarStajyerbulEditorleriRoute: YazarlarStajyerbulEditorleriRoute,
 }

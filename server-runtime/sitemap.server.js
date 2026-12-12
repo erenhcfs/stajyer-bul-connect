@@ -7,6 +7,7 @@ export async function sitemapResponse() {
     const entries = [
         "/",
         "/blog",
+        "/forum",
         "/ilanlar",
         "/stajyer-bul",
         "/isverenler",
@@ -49,6 +50,25 @@ export async function sitemapResponse() {
                                 ? { lastmod: post.updated_at }
                                 : typeof post.created_at === "string"
                                     ? { lastmod: post.created_at }
+                                    : {}),
+                        });
+            const { data: topics, error: topicsError } = await createClient(url, key, {
+                auth: { persistSession: false },
+            })
+                .from("forum_topics")
+                .select("slug,created_at,updated_at")
+                .eq("status", "published");
+            if (topicsError && topicsError.code !== "PGRST205")
+                throw topicsError;
+            for (const topic of topics ?? [])
+                if (typeof topic.slug === "string")
+                    if (!existing.has(`${SITE_URL}/forum/${encodeURIComponent(topic.slug)}`))
+                        entries.push({
+                            loc: `${SITE_URL}/forum/${encodeURIComponent(topic.slug)}`,
+                            ...(typeof topic.updated_at === "string"
+                                ? { lastmod: topic.updated_at }
+                                : typeof topic.created_at === "string"
+                                    ? { lastmod: topic.created_at }
                                     : {}),
                         });
         }

@@ -92,6 +92,13 @@ export function Navbar() {
           >
             Blog
           </Link>
+          <Link
+            to="/forum"
+            className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            activeProps={{ className: "text-foreground" }}
+          >
+            Forum
+          </Link>
           {/* Hakkımızda Menüsü (En Sağda) */}
           <Link
             to="/hakkimizda"
