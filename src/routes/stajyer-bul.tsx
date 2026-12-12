@@ -219,7 +219,8 @@ function StajyerBulPage() {
             <User className="size-12 mx-auto text-muted-foreground mb-3 opacity-50" />
             <h3 className="text-lg font-semibold">Aktif Aday Bulunamadı</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Seçtiğiniz kriterlere uygun aktif staj arayan aday bulunmuyor.
+              Onaylı profiller yalnızca adayın profilindeki “Aktif Staj Arıyorum” seçeneği açıkken
+              burada görünür. Filtreleri temizleyin veya adaydan bu seçeneği açmasını isteyin.
             </p>
           </div>
         ) : (

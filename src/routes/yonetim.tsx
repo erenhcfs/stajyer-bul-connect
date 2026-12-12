@@ -593,6 +593,19 @@ function ProfileSection({
                   Onay bitişi: {new Date(profile.approval_expires_at).toLocaleString("tr-TR")}
                 </p>
               )}
+              {resource === "candidate" && (
+                <p
+                  className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                    profile.is_looking_for_internship
+                      ? "bg-emerald-500/10 text-emerald-700"
+                      : "bg-amber-500/10 text-amber-700"
+                  }`}
+                >
+                  {profile.is_looking_for_internship
+                    ? "Stajyer Bul sayfasında görünür"
+                    : "Görünür değil · profilden Aktif Staj Arıyorum açılmalı"}
+                </p>
+              )}
               {profile.rejection_reason && (
                 <p className="mt-3 rounded-lg bg-destructive/10 p-2.5 text-xs text-destructive">
                   <strong>Red sebebi:</strong> {profile.rejection_reason}
