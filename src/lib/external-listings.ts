@@ -159,6 +159,28 @@ export const EXTERNAL_JOB_LISTINGS: ExternalJobListing[] = [
     source_status_label: "Yeni dönemi takip edin",
     verified_at: "2026-09-26",
   },
+  {
+    id: "external:mita-branda-uzun-donem",
+    slug: "mita-branda-uzun-donem-stajyer-programi",
+    employer_id: "external",
+    title: "Uzun Dönem Stajyer Programı",
+    company_name: "Mita Branda",
+    location: "Kocaeli / Kartepe",
+    work_type: "Yüz Yüze · Uzun Dönem",
+    department: "Üretim Planlama ve Kalite",
+    description:
+      "Mita Branda, üretim süreçlerini yakından öğrenmek ve planlama ile kalite alanlarında deneyim kazanmak isteyen öğrenci ve yeni mezun adaylarını arıyor.",
+    requirements:
+      "Üretim planlama veya kalite alanlarına ilgi duyan öğrenciler başvurabilir. İlan görselinde belirtilen iletişim: bengisu@mita.com.tr. Güncel koşulları ve kontenjanı başvurmadan önce kaynak gönderiden doğrulayın.",
+    status: "active",
+    created_at: "2026-12-12T12:00:00.000Z",
+    external: true,
+    source_name: "LinkedIn · Rementist",
+    source_url: "https://lnkd.in/dBeYJaty",
+    source_status: "open",
+    source_status_label: "Kaynak gönderiden başvur",
+    verified_at: "2026-12-12",
+  },
 ];
 
 export function findExternalListing(slug: string) {

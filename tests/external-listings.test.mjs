@@ -8,9 +8,10 @@ const allowedHosts = new Set([
   "careers.turkishairlines.com",
   "kariyer.roketsan.com.tr",
   "ulusalstajprogrami.iskur.gov.tr",
+  "lnkd.in",
 ]);
 
-test("curated opportunities are unique and use first-party career sources", () => {
+test("curated opportunities are unique and use attributed secure sources", () => {
   assert.ok(EXTERNAL_JOB_LISTINGS.length >= 5);
   assert.equal(
     new Set(EXTERNAL_JOB_LISTINGS.map((listing) => listing.slug)).size,
