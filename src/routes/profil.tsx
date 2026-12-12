@@ -74,7 +74,9 @@ function ProfilPage() {
   const [skills, setSkills] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
-  const [isLookingForInternship, setIsLookingForInternship] = useState(false);
+  // Yeni stajyer profilleri varsayılan olarak işletmelere açık başlar.
+  // Kullanıcı profilindeki anahtarı kapatarak görünürlüğü istediği zaman durdurabilir.
+  const [isLookingForInternship, setIsLookingForInternship] = useState(true);
   const [offers, setOffers] = useState<InternshipOffer[]>([]);
   const [applications, setApplications] = useState<CandidateApplication[]>([]);
   const [approvalStatus, setApprovalStatus] = useState<string | null>(null);
@@ -124,7 +126,7 @@ function ProfilPage() {
         setAge(data.age || 18);
         setSkills(data.skills || "");
         setAvatarUrl(data.avatar_url || "");
-        setIsLookingForInternship(!!data.is_looking_for_internship);
+        setIsLookingForInternship(data.is_looking_for_internship ?? true);
         setApprovalStatus(data.approval_status || null);
         setApprovalExpiresAt(data.approval_expires_at || null);
         setRejectionReason(data.rejection_reason || null);

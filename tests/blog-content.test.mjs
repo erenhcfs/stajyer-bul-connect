@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { STATIC_BLOG_POSTS } from "../src/lib/blog-posts.ts";
 
-test("editorial blog ships thirty unique, indexable articles", () => {
-  assert.equal(STATIC_BLOG_POSTS.length, 30);
-  assert.equal(new Set(STATIC_BLOG_POSTS.map((post) => post.slug)).size, 30);
+test("editorial blog ships forty-one unique, indexable articles", () => {
+  assert.equal(STATIC_BLOG_POSTS.length, 41);
+  assert.equal(new Set(STATIC_BLOG_POSTS.map((post) => post.slug)).size, 41);
   for (const post of STATIC_BLOG_POSTS) {
     assert.equal(post.published, true);
     assert.ok(post.title.length > 20);

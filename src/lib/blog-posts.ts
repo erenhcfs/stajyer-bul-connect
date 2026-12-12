@@ -333,6 +333,172 @@ const SEO_EXPANSION_POSTS: EditorialBlogPost[] = [
       "Staj kabul belgesi, öğrencinin bir işletmede belirli tarihler arasında staj yapacağını gösteren okul ve iş yeri onaylı bir evraktır.",
     body: "Önce okulunun güncel staj formunu indir ve işletmenin insan kaynakları veya yetkili sorumlusuna ilet. Firma bilgileri, staj tarihleri, görev alanı ve imza bölümlerini eksiksiz kontrol et. Evrakı okulun istediği tarihten önce teslim et; bazı bölümler geç başvuruyu kabul etmeyebilir. Sigorta, ücret ve devam bilgilerini sözleşmeyle karşılaştır. Belgelerin taranmış bir kopyasını kendin için sakla.",
   },
+  {
+    slug: "2027-kalfalik-ustalik-belgesi-maasi-ne-kadar",
+    title: "2027 Kalfalık ve Ustalık Belgesi Maaşı Kaç TL Olacak? Tahmini Hesap",
+    excerpt:
+      "2027 yılında kalfalık veya ustalık belgesi alanların ücretini etkileyen asgari ücret, deneyim ve iş yeri şartlarını hesaplayın.",
+    seoTitle: "2027 Kalfalık ve Ustalık Maaşı Kaç TL?",
+    keywords: [
+      "2027 kalfalık maaşı",
+      "ustalık belgesi maaşı",
+      "kalfa ücreti 2027",
+      "MESEM kalfa maaşı",
+    ],
+    intro:
+      "2027 kalfalık ve ustalık maaşı, tek bir sabit rakamdan çok çalışanın belgesi, görev kapsamı, iş yeri ve açıklanacak asgari ücret birlikte değerlendirilerek belirlenir.",
+    body: "Tahmini hesap yapmak için önce 2027 net asgari ücret senaryosunu belirle, ardından sözleşmede uygulanan yüzdeyi kontrol et. Kalfalık yeterliliği bulunan MESEM öğrencilerinde yüzde 50 üzerinden örnek hesap yapılabilir; işletme bu tabanın üzerinde ücret verebilir. Ustalık belgesi ise sorumluluk ve görev kapsamını artırabileceği için iş görüşmesinde ücret pazarlığına katkı sağlar. Kesin tutarı açıklanan mevzuat ve okul sözleşmesiyle doğrula.",
+  },
+  {
+    slug: "mesem-maas-zammi-hangi-ay-yatar",
+    title: "MESEM Maaş Zammı Hangi Ay Hesaplara Yatar? Ocak mı Şubat mı?",
+    excerpt:
+      "MESEM maaş zammının hangi ay bordroya yansıyacağını, eksik ödeme olursa hangi belgelerle takip edileceğini açıklıyoruz.",
+    seoTitle: "MESEM Maaş Zammı Hangi Ay Yatar? 2027",
+    keywords: [
+      "MESEM maaş zammı ne zaman",
+      "MESEM Ocak maaşı",
+      "MESEM Şubat ödemesi",
+      "çırak maaşı zam tarihi",
+    ],
+    intro:
+      "MESEM maaşında yeni asgari ücretin hangi tarihte yürürlüğe girdiği ve işletmenin bordro dönemi ödeme ayını belirler. Bu nedenle zamlı tutar bazı öğrencilerde Ocak, bazılarında Şubat ödemesinde görülebilir.",
+    body: "Ödeme gününü, sözleşmedeki ücret oranını ve bordro dönemini okul koordinatöründen veya işletme muhasebesinden yazılı olarak sor. Ocak ayında eski tutar yatırıldıysa bunun hangi çalışma günlerine ait olduğunu kontrol et; fark ödemesi sonraki bordroda yapılabilir. Banka dekontunu sakla ve eksik ödeme varsa önce işletmeye, ardından koordinatör öğretmen ve ilgili resmî birime başvur.",
+  },
+  {
+    slug: "2027-mesem-devlet-katkisi-ne-kadar",
+    title: "2027 MESEM Devlet Katkısı Ne Kadar Oldu? İşletme Desteği Hesabı",
+    excerpt:
+      "İşletmelere verilen MESEM devlet katkısının öğrencinin ücretine, sözleşmeye ve güncel resmî kararlara nasıl yansıdığını anlatıyoruz.",
+    seoTitle: "2027 MESEM Devlet Katkısı Ne Kadar?",
+    keywords: [
+      "2027 MESEM devlet katkısı",
+      "işletme MESEM desteği",
+      "çırak devlet desteği",
+      "MESEM teşvik",
+    ],
+    intro:
+      "MESEM devlet katkısı, işletmenin öğrenciye yaptığı ödemeyle ilişkili bir destek mekanizmasıdır; öğrencinin eline geçecek ücret ile işletmeye yapılan katkı aynı kavram değildir.",
+    body: "2027 tutarı kesinleştiğinde MEB ve ilgili resmî duyurulardaki şartları kontrol et. İşletmenin çalışan sayısı, program türü, sözleşme süresi ve ödemenin banka üzerinden yapılması gibi koşullar önem taşıyabilir. Öğrenci olarak maaşının zamanında ve sözleşmedeki oranda yatırıldığını takip et; devlet katkısının işletmeye ödenmesi, öğrencinin ücretinden kesinti yapılabileceği anlamına gelmez.",
+  },
+  {
+    slug: "2027-yariyil-tatilinde-mesem-ogrencileri-ise-gider-mi",
+    title: "2027 Yarıyıl Tatilinde MESEM Öğrencileri İşe Gidecek mi?",
+    excerpt:
+      "Sömestr tatilinde MESEM öğrencisinin okul ve işletme günlerini, izin durumunu ve koordinatör öğretmenle yapılacak kontrolü anlatıyoruz.",
+    seoTitle: "2027 Sömestr Tatilinde MESEM Öğrencileri İşe Gider mi?",
+    keywords: [
+      "2027 MESEM sömestr tatili",
+      "yarıyıl tatilinde çırak",
+      "MESEM tatilde çalışma",
+      "mesleki eğitim izin",
+    ],
+    intro:
+      "MESEM öğrencisinin sömestr tatilindeki durumu yalnızca okul takvimine bakılarak belirlenmez; haftalık eğitim planı, işletme programı ve okulun güncel duyurusu birlikte değerlendirilir.",
+    body: "Tatil başlamadan önce koordinatör öğretmeninden hangi günlerin okul, hangi günlerin işletme günü olduğunu teyit et. İşletme tatilde çalışmıyorsa bunu devam çizelgesine nasıl işleyeceğini sor. Sözlü bir talimat yerine tarihleri ve izin durumunu yazılı almak, devamsızlık veya ücret anlaşmazlığını önler. Güncel karar değişebileceği için eski sosyal medya paylaşımlarını kesin kural kabul etme.",
+  },
+  {
+    slug: "mesem-ara-tatil-resmi-tatil-izin",
+    title: "2027 Ara Tatilde ve Resmî Tatillerde MESEM Öğrencileri İzinli mi?",
+    excerpt:
+      "Ara tatil ve resmî bayramlarda MESEM öğrencilerinin devam, izin ve ücret durumunu okul ile işletme açısından açıklıyoruz.",
+    seoTitle: "MESEM Ara Tatilde ve Resmî Tatilde İzinli mi?",
+    keywords: ["MESEM ara tatil", "MESEM resmi tatil", "çırak bayram izni", "MESEM devamsızlık"],
+    intro:
+      "Ara tatil ile resmî tatil aynı uygulama değildir. MESEM öğrencisinin hangi gün işletmeye gideceği okulun eğitim planı ve resmî tatil mevzuatıyla netleşir.",
+    body: "Ara tatil tarihlerini okuldan, resmî tatil günlerini ise güncel takvimden kontrol et. İşletme açık olsa bile koordinatör öğretmenin devam çizelgesi talimatı önemlidir. Çalışmadığın resmî tatili izinsiz devamsızlık gibi göstermemesi için işletmeyle ve okulunla önceden yazış. Çalışman istenirse görev, süre ve ücretlendirme koşullarını yazılı olarak sor.",
+  },
+  {
+    slug: "mesem-yillik-izin-hakki-kac-gun",
+    title: "MESEM Öğrencilerinin Yıllık İzin Hakkı Kaç Gün? Ücretli İzin Şartları",
+    excerpt:
+      "MESEM öğrencilerinde yıllık izin, mazeret izni, okul tatili ve ücretli izin ayrımını anlaşılır biçimde açıklıyoruz.",
+    seoTitle: "MESEM Yıllık İzin Hakkı Kaç Gün?",
+    keywords: [
+      "MESEM yıllık izin",
+      "çırak ücretli izin",
+      "MESEM izin hakkı",
+      "stajyer izin günleri",
+    ],
+    intro:
+      "MESEM öğrencisinin izin hesabı yaşına, çalışma statüsüne, sözleşmesine ve güncel iş mevzuatına göre değişebilir. Bu nedenle tek bir internet listesini herkese uygulamak doğru değildir.",
+    body: "İzin talebini işe gelmeden önce işletme sorumlusuna ve gerekiyorsa koordinatör öğretmene bildir. İzin formu, tarih aralığı ve ücret durumunu yazılı sakla. Sağlık raporu veya mazeret belgesi varsa süresinde teslim et. Yıllık izin ile okulun eğitim tatilini karıştırma; devam çizelgesinde hangi günün nasıl gösterileceğini okuldan teyit et.",
+  },
+  {
+    slug: "mesem-devamsizlik-hakki-kac-gun",
+    title: "MESEM Devamsızlık Hakkı Kaç Gün? Okul ve İşletme Ayrı mı?",
+    excerpt:
+      "MESEM devamsızlığında okul ve işletme günlerinin nasıl takip edildiğini, rapor ve izin belgelerinin neden önemli olduğunu anlatıyoruz.",
+    seoTitle: "MESEM Devamsızlık Hakkı Kaç Gün? Güncel Rehber",
+    keywords: [
+      "MESEM devamsızlık hakkı",
+      "MESEM okul devamsızlığı",
+      "işletme devamsızlığı",
+      "çırak rapor",
+    ],
+    intro:
+      "MESEM devamsızlığı yalnızca okula gitmediğin günlerden oluşmaz; işletmedeki devam ve okulun tuttuğu çizelge de sürecin parçasıdır.",
+    body: "Her ay işletme devam çizelgesini ve okul yoklama bilgisini karşılaştır. Rapor, izin veya zorunlu bir mazeret varsa belgeni zamanında teslim et. Devamsızlık sınırı ve telafi yöntemi okulun güncel yönetmeliğine göre değişebileceği için koordinatör öğretmenden yazılı bilgi al. Habersiz işe gitmemek, ücret ve sözleşme açısından ayrıca sorun oluşturabilir.",
+  },
+  {
+    slug: "mesem-kalfalik-ustalik-sinav-tarihleri-2027",
+    title: "MESEM Kalfalık ve Ustalık Sınav Tarihleri 2027: Başvuru ve Süreç",
+    excerpt:
+      "2027 kalfalık ve ustalık sınavı için başvuru, belge, alan şartı ve sonuç takibini adım adım anlatıyoruz.",
+    seoTitle: "MESEM Kalfalık ve Ustalık Sınav Tarihleri 2027",
+    keywords: [
+      "2027 kalfalık sınavı",
+      "2027 ustalık sınavı",
+      "MESEM sınav başvurusu",
+      "kalfalık belgesi",
+    ],
+    intro:
+      "2027 MESEM kalfalık ve ustalık sınav tarihleri ilgili MEB ve okul duyurularında ilan edilir. Başvuru dönemi, alan ve belge şartları okuldan okula takvim olarak duyurulabilir.",
+    body: "Sınav duyurusunu okulunun ve il/ilçe millî eğitim biriminin resmî kanallarından takip et. Kimlik, öğrenci veya mezuniyet belgesi, başvuru formu ve istenen ücret/evrak listesini son güne bırakma. Uygulamalı sınav için alanın araç-gereç ve iş güvenliği kurallarını çalış. Başvurun kabul edildikten sonra sınav giriş bilgisini sakla.",
+  },
+  {
+    slug: "mesem-mezunlari-lise-diplomasi-nasil-alir",
+    title: "MESEM Mezunları Lise Diploması Nasıl Alır? Fark Dersleri ve Açık Lise",
+    excerpt:
+      "MESEM mezuniyetinden sonra lise diploması, fark dersleri ve açık lise seçeneklerini güncel okul süreciyle birlikte açıklıyoruz.",
+    seoTitle: "MESEM Mezunları Lise Diploması Nasıl Alır?",
+    keywords: [
+      "MESEM lise diploması",
+      "MESEM fark dersleri",
+      "meslek lisesi diploması",
+      "MESEM açık lise",
+    ],
+    intro:
+      "MESEM mezunlarının diploma süreci, tamamlanan alan dersleri ve okulun yönlendirdiği fark derslerine bağlı olabilir. Öğrenci kaydının bulunduğu kurumdan yazılı yol haritası istemek en güvenli adımdır.",
+    body: "Mezuniyet şartlarını, başarılması gereken fark derslerini ve sınav tarihlerini okul idaresinden öğren. Açık lise seçeneği varsa kayıt ve ders muafiyeti koşullarını resmî kanaldan kontrol et. Diploma yerine geçmeyen belge ve sosyal medya listelerine güvenme. Teslim edilen evrakların tarihli kopyalarını sakla; üniversite veya iş başvurusunda hangi belgenin kabul edildiğini önceden sor.",
+  },
+  {
+    slug: "mesem-okuyanlar-universiteye-gidebilir-mi-yks",
+    title: "MESEM Okuyanlar Üniversiteye Gidebilir mi? YKS ve Ek Puan",
+    excerpt:
+      "MESEM öğrencilerinin YKS başvurusu, alan devamlılığı ve ek puan ihtimalini resmî kılavuzla kontrol etmesi gereken noktaları anlatıyoruz.",
+    seoTitle: "MESEM Okuyanlar Üniversiteye Gidebilir mi? YKS",
+    keywords: ["MESEM üniversite", "MESEM YKS", "meslek lisesi ek puan", "MESEM mezunu üniversite"],
+    intro:
+      "MESEM öğrencileri gerekli mezuniyet ve sınav şartlarını sağladığında üniversite hedefleyebilir. Puan, ek puan ve tercih kuralları her yıl ÖSYM kılavuzunda açıklanır.",
+    body: "Önce mezuniyet durumunu ve diploma türünü okulundan teyit et. YKS başvuru tarihlerini ÖSYM duyurusundan takip et; alanına uygun ön lisans veya lisans programlarını puan türüyle birlikte karşılaştır. Ek puan hakkı varsa bunun yalnızca kılavuzda belirtilen program ve koşullarda uygulanabileceğini unutma. Tercih döneminde okul rehber öğretmeni veya resmî tercih kılavuzundan destek al.",
+  },
+  {
+    slug: "mesem-isletme-degisikligi-nasil-yapilir",
+    title: "MESEM Öğrencileri İşletme Değişikliği Nasıl Yapar? Sözleşme ve Nakil",
+    excerpt:
+      "MESEM işletme değişikliğinde sözleşme feshi, okul onayı, yeni işletme ve sigorta adımlarını güvenli sırayla açıklıyoruz.",
+    seoTitle: "MESEM İşletme Değişikliği Nasıl Yapılır?",
+    keywords: [
+      "MESEM işletme değişikliği",
+      "çırak iş yeri değiştirme",
+      "MESEM sözleşme feshi",
+      "MESEM nakil",
+    ],
+    intro:
+      "İşletme değişikliği, öğrencinin tek taraflı olarak ertesi gün başka iş yerine başlamasıyla tamamlanmaz. Okul, mevcut işletme ve yeni işletme arasında resmî kayıt süreci gerekir.",
+    body: "Önce koordinatör öğretmenle neden değişiklik istediğini ve yeni işletmenin uygunluğunu görüş. Sözleşme fesih tarihini, son devam gününü, ücret ve sigorta durumunu yazılı netleştir. Yeni işletmede usta öğretici ve alan uygunluğu onaylandıktan sonra yeni sözleşmeyi imzala. Eski iş yerinden ayrılmadan yeni yerde çalışmaya başlama; aksi halde kayıt ve sigorta uyuşmazlığı yaşayabilirsin.",
+  },
 ].map((spec, index): EditorialBlogPost => ({
   id: `editorial-${spec.slug}`,
   slug: spec.slug,
