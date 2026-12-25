@@ -5,17 +5,22 @@ import { adminRequest } from "@/lib/admin-client";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
+  Activity,
+  AlertTriangle,
   BarChart3,
   Briefcase,
   Building2,
   CheckCircle2,
+  Clock3,
   MessageCircle,
   RefreshCw,
   Save,
   Settings,
   ShieldAlert,
   Trash2,
+  TrendingUp,
   Users,
+  UserCheck,
   X,
   XCircle,
 } from "lucide-react";
@@ -139,6 +144,56 @@ function YonetimPage() {
     }),
     [candidates, employers, listings],
   );
+
+  const analytics = useMemo(() => {
+    const allProfiles = [...candidates, ...employers];
+    const complete = (profile: Profile) => {
+      const fields =
+        profile.role === "isveren"
+          ? [profile.company_name, profile.sector, profile.location, profile.phone, profile.about]
+          : [profile.full_name, profile.school, profile.department, profile.city, profile.skills];
+      return Math.round(
+        (fields.filter((value) => String(value || "").trim()).length / fields.length) * 100,
+      );
+    };
+    const approvedEmployers = employers.filter(
+      (item) => item.approval_status === "onaylandi",
+    ).length;
+    const rejectedProfiles = allProfiles.filter(
+      (item) => item.approval_status === "reddedildi",
+    ).length;
+    const pendingTotal =
+      stats.pendingCandidates +
+      stats.pendingEmployers +
+      forumTopics.filter((item) => item.status === "pending").length;
+    const averageCompletion = allProfiles.length
+      ? Math.round(
+          allProfiles.reduce((sum, profile) => sum + complete(profile), 0) / allProfiles.length,
+        )
+      : 0;
+    const recentProfiles = [...allProfiles]
+      .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime())
+      .slice(0, 5);
+    const recentListings = [...listings]
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .slice(0, 5);
+    return {
+      approvedEmployers,
+      rejectedProfiles,
+      pendingTotal,
+      averageCompletion,
+      recentProfiles,
+      recentListings,
+      complete,
+    };
+  }, [
+    candidates,
+    employers,
+    forumTopics,
+    listings,
+    stats.pendingCandidates,
+    stats.pendingEmployers,
+  ]);
 
   const login = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -384,22 +439,197 @@ function YonetimPage() {
         ) : (
           <>
             {tab === "ozet" && (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  ["Onay bekleyen stajyer", stats.pendingCandidates, "stajyerler"],
-                  ["Aktif stajyer profili", stats.activeCandidates, "stajyerler"],
-                  ["Onay bekleyen işletme", stats.pendingEmployers, "isletmeler"],
-                  ["Aktif ilan", stats.activeListings, "ilanlar"],
-                ].map(([label, value, target]) => (
-                  <button
-                    key={String(label)}
-                    onClick={() => setTab(target as Tab)}
-                    className="rounded-2xl border border-border bg-card p-5 text-left shadow-sm"
+              <div className="space-y-6">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    {
+                      label: "Onay bekleyen stajyer",
+                      value: stats.pendingCandidates,
+                      target: "stajyerler" as Tab,
+                      icon: Clock3,
+                      tone: "text-amber-700",
+                      hint: "İnceleme kuyruğu",
+                    },
+                    {
+                      label: "Aktif stajyer",
+                      value: stats.activeCandidates,
+                      target: "stajyerler" as Tab,
+                      icon: UserCheck,
+                      tone: "text-emerald-700",
+                      hint: "İşletmelere açık",
+                    },
+                    {
+                      label: "Onaylı işletme",
+                      value: analytics.approvedEmployers,
+                      target: "isletmeler" as Tab,
+                      icon: Building2,
+                      tone: "text-primary",
+                      hint: "İlan verebilir",
+                    },
+                    {
+                      label: "Aktif ilan",
+                      value: stats.activeListings,
+                      target: "ilanlar" as Tab,
+                      icon: Briefcase,
+                      tone: "text-violet-700",
+                      hint: `${listings.length} toplam ilan`,
+                    },
+                  ].map(({ label, value, target, icon: Icon, tone, hint }) => (
+                    <button
+                      key={label}
+                      onClick={() => setTab(target)}
+                      className="group rounded-2xl border border-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                    >
+                      <div className="flex items-center justify-between">
+                        <Icon className={`size-5 ${tone}`} />
+                        <TrendingUp className="size-4 text-muted-foreground opacity-50" />
+                      </div>
+                      <strong className={`mt-4 block text-3xl ${tone}`}>{value}</strong>
+                      <span className="mt-1 block text-sm font-semibold">{label}</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">{hint}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid gap-5 lg:grid-cols-[1.25fr_.75fr]">
+                  <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <h2 className="flex items-center gap-2 text-lg font-bold">
+                          <Activity className="size-5 text-primary" /> Platform analizi
+                        </h2>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Mevcut kayıtların kalite ve işlem özeti
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                        Canlı veri
+                      </span>
+                    </div>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      <Metric label="Toplam profil" value={candidates.length + employers.length} />
+                      <Metric
+                        label="Ortalama profil doluluğu"
+                        value={`%${analytics.averageCompletion}`}
+                      />
+                      <Metric label="Reddedilen profil" value={analytics.rejectedProfiles} />
+                    </div>
+                    <div className="mt-6 space-y-4">
+                      <ProgressRow
+                        label="Stajyer onay oranı"
+                        value={
+                          candidates.length
+                            ? Math.round((stats.activeCandidates / candidates.length) * 100)
+                            : 0
+                        }
+                        color="bg-primary"
+                      />
+                      <ProgressRow
+                        label="İşletme onay oranı"
+                        value={
+                          employers.length
+                            ? Math.round((analytics.approvedEmployers / employers.length) * 100)
+                            : 0
+                        }
+                        color="bg-emerald-500"
+                      />
+                      <ProgressRow
+                        label="İlanların aktiflik oranı"
+                        value={
+                          listings.length
+                            ? Math.round((stats.activeListings / listings.length) * 100)
+                            : 0
+                        }
+                        color="bg-violet-500"
+                      />
+                    </div>
+                  </section>
+                  <section
+                    className={`rounded-2xl border p-5 shadow-sm ${analytics.pendingTotal ? "border-amber-500/30 bg-amber-500/5" : "border-emerald-500/30 bg-emerald-500/5"}`}
                   >
-                    <strong className="block text-3xl text-primary">{String(value)}</strong>
-                    <span className="text-sm text-muted-foreground">{String(label)}</span>
-                  </button>
-                ))}
+                    <h2 className="flex items-center gap-2 text-lg font-bold">
+                      <AlertTriangle
+                        className={`size-5 ${analytics.pendingTotal ? "text-amber-600" : "text-emerald-600"}`}
+                      />{" "}
+                      İşlem kuyruğu
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Bugün ilgilenmen gereken kayıtlar
+                    </p>
+                    <strong className="mt-5 block text-4xl">{analytics.pendingTotal}</strong>
+                    <div className="mt-4 space-y-2 text-sm">
+                      <button
+                        onClick={() => setTab("stajyerler")}
+                        className="flex w-full justify-between rounded-lg bg-background/70 px-3 py-2 text-left hover:bg-background"
+                      >
+                        <span>Stajyer onayı</span>
+                        <b>{stats.pendingCandidates}</b>
+                      </button>
+                      <button
+                        onClick={() => setTab("isletmeler")}
+                        className="flex w-full justify-between rounded-lg bg-background/70 px-3 py-2 text-left hover:bg-background"
+                      >
+                        <span>İşletme onayı</span>
+                        <b>{stats.pendingEmployers}</b>
+                      </button>
+                      <button
+                        onClick={() => setTab("forum")}
+                        className="flex w-full justify-between rounded-lg bg-background/70 px-3 py-2 text-left hover:bg-background"
+                      >
+                        <span>Forum moderasyonu</span>
+                        <b>{forumTopics.filter((item) => item.status === "pending").length}</b>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+
+                <div className="grid gap-5 lg:grid-cols-2">
+                  <RecentProfiles
+                    profiles={analytics.recentProfiles}
+                    completion={analytics.complete}
+                    onOpen={() => setTab("stajyerler")}
+                  />
+                  <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-lg font-bold">Son ilanlar</h2>
+                        <p className="text-xs text-muted-foreground">En yeni ilan hareketleri</p>
+                      </div>
+                      <button
+                        onClick={() => setTab("ilanlar")}
+                        className="text-xs font-semibold text-primary"
+                      >
+                        Tümünü gör
+                      </button>
+                    </div>
+                    <div className="mt-4 space-y-3">
+                      {analytics.recentListings.length === 0 ? (
+                        <p className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
+                          Henüz ilan yok.
+                        </p>
+                      ) : (
+                        analytics.recentListings.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex items-center justify-between gap-3 rounded-xl border border-border p-3"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold">{item.title}</p>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {item.company_name || "İşletme belirtilmemiş"}
+                              </p>
+                            </div>
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold ${item.status === "closed" ? "bg-muted text-muted-foreground" : "bg-emerald-500/10 text-emerald-700"}`}
+                            >
+                              {item.status === "closed" ? "Kapalı" : "Aktif"}
+                            </span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </section>
+                </div>
               </div>
             )}
             {tab === "stajyerler" && (
@@ -617,6 +847,83 @@ function YonetimPage() {
         </div>
       )}
     </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="rounded-xl bg-muted/40 p-3">
+      <strong className="block text-xl font-extrabold text-foreground">{value}</strong>
+      <span className="mt-1 block text-xs text-muted-foreground">{label}</span>
+    </div>
+  );
+}
+
+function ProgressRow({ label, value, color }: { label: string; value: number; color: string }) {
+  const safeValue = Math.max(0, Math.min(100, value));
+  return (
+    <div>
+      <div className="mb-1.5 flex justify-between text-xs font-semibold">
+        <span>{label}</span>
+        <span className="text-muted-foreground">%{safeValue}</span>
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-muted">
+        <div className={`h-full rounded-full ${color}`} style={{ width: `${safeValue}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function RecentProfiles({
+  profiles,
+  completion,
+  onOpen,
+}: {
+  profiles: Profile[];
+  completion: (profile: Profile) => number;
+  onOpen: () => void;
+}) {
+  return (
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-bold">Son kayıtlar</h2>
+          <p className="text-xs text-muted-foreground">Yeni oluşturulan profiller</p>
+        </div>
+        <button onClick={onOpen} className="text-xs font-semibold text-primary">
+          Profilleri aç
+        </button>
+      </div>
+      <div className="mt-4 space-y-3">
+        {profiles.length === 0 ? (
+          <p className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
+            Henüz profil yok.
+          </p>
+        ) : (
+          profiles.map((profile) => {
+            const name = profile.role === "isveren" ? profile.company_name : profile.full_name;
+            const percent = completion(profile);
+            return (
+              <div
+                key={profile.id}
+                className="flex items-center gap-3 rounded-xl border border-border p-3"
+              >
+                <div className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                  {(name || "?").charAt(0).toLocaleUpperCase("tr-TR")}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{name || "İsimsiz profil"}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {profile.role === "isveren" ? "İşletme" : profile.department || "Stajyer"}
+                  </p>
+                </div>
+                <span className="shrink-0 text-xs font-bold text-muted-foreground">%{percent}</span>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </section>
   );
 }
 
