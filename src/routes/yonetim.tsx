@@ -643,81 +643,143 @@ function ProfileSection({
   ) => Promise<void>;
   onReject: (target: RejectTarget) => void;
 }) {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const filteredItems = items
+    .filter((profile) => {
+      const name = resource === "employer" ? profile.company_name : profile.full_name;
+      const haystack = [name, profile.email, profile.location, profile.city, profile.department]
+        .filter(Boolean)
+        .join(" ")
+        .toLocaleLowerCase("tr-TR");
+      const matchesQuery = haystack.includes(query.toLocaleLowerCase("tr-TR").trim());
+      const matchesStatus =
+        statusFilter === "all" || (profile.approval_status || "beklemede") === statusFilter;
+      return matchesQuery && matchesStatus;
+    })
+    .sort((a, b) => {
+      const order = { beklemede: 0, reddedildi: 1, onaylandi: 2 } as Record<string, number>;
+      return (
+        (order[a.approval_status || "beklemede"] ?? 3) -
+        (order[b.approval_status || "beklemede"] ?? 3)
+      );
+    });
+
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-bold">{title}</h2>
-        <p className="text-sm text-muted-foreground">{description}</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold">{title}</h2>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+        <span className="text-xs font-semibold text-muted-foreground">
+          {filteredItems.length} / {items.length} gösteriliyor
+        </span>
+      </div>
+      <div className="grid gap-3 rounded-2xl border border-border bg-muted/30 p-4 sm:grid-cols-[1fr_180px]">
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={
+            resource === "employer"
+              ? "Şirket, e-posta veya şehir ara"
+              : "Ad, bölüm, okul veya e-posta ara"
+          }
+          className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm"
+        />
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+          className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm"
+        >
+          <option value="all">Tüm durumlar</option>
+          <option value="beklemede">Onay bekliyor</option>
+          <option value="onaylandi">Onaylandı</option>
+          <option value="reddedildi">Reddedildi</option>
+        </select>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        {items.map((profile) => {
-          const name =
-            resource === "employer"
-              ? profile.company_name || "İsimsiz işletme"
-              : profile.full_name || "İsimsiz stajyer";
-          return (
-            <div
-              key={profile.id}
-              className="rounded-2xl border border-border bg-card p-5 shadow-sm"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-bold">{name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {resource === "employer"
-                      ? `${profile.sector || "Sektör yok"} · ${profile.location || "Konum yok"}`
-                      : `${profile.school || "Okul belirtilmemiş"} · ${profile.department || "Bölüm belirtilmemiş"}`}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {profile.email || "E-posta yok"} · {profile.phone || "Telefon yok"}
-                  </p>
+        {filteredItems.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border p-8 text-sm text-muted-foreground">
+            Bu filtreye uyan profil yok.
+          </p>
+        ) : (
+          filteredItems.map((profile) => {
+            const name =
+              resource === "employer"
+                ? profile.company_name || "İsimsiz işletme"
+                : profile.full_name || "İsimsiz stajyer";
+            return (
+              <div
+                key={profile.id}
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-bold">{name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {resource === "employer"
+                        ? `${profile.sector || "Sektör yok"} · ${profile.location || "Konum yok"}`
+                        : `${profile.school || "Okul belirtilmemiş"} · ${profile.department || "Bölüm belirtilmemiş"}`}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {profile.email || "E-posta yok"} · {profile.phone || "Telefon yok"}
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-end gap-2">
+                    <StatusBadge profile={profile} />
+                    {resource === "employer" && profile.approval_status === "onaylandi" && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                        <CheckCircle2 className="size-3.5" /> Doğrulanmış işletme
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <StatusBadge profile={profile} />
+                {profile.approval_expires_at && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    Onay bitişi: {new Date(profile.approval_expires_at).toLocaleString("tr-TR")}
+                  </p>
+                )}
+                {resource === "candidate" && (
+                  <p
+                    className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                      profile.is_looking_for_internship
+                        ? "bg-emerald-500/10 text-emerald-700"
+                        : "bg-amber-500/10 text-amber-700"
+                    }`}
+                  >
+                    {profile.is_looking_for_internship
+                      ? "Stajyer Bul sayfasında görünür"
+                      : "Görünür değil · profilden Aktif Staj Arıyorum açılmalı"}
+                  </p>
+                )}
+                {profile.rejection_reason && (
+                  <p className="mt-3 rounded-lg bg-destructive/10 p-2.5 text-xs text-destructive">
+                    <strong>Red sebebi:</strong> {profile.rejection_reason}
+                  </p>
+                )}
+                <div className="mt-4 flex gap-2 border-t border-border pt-4">
+                  <button
+                    disabled={busy}
+                    onClick={() => void onApprove(resource, profile.id, "onaylandi")}
+                    className="flex-1 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700"
+                  >
+                    <CheckCircle2 className="mr-1 inline size-4" />
+                    {days ? `${days} gün onayla` : "Onayla"}
+                  </button>
+                  <button
+                    disabled={busy}
+                    onClick={() => onReject({ resource, id: profile.id, name })}
+                    className="rounded-xl bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive"
+                  >
+                    <XCircle className="mr-1 inline size-4" />
+                    Reddet
+                  </button>
+                </div>
               </div>
-              {profile.approval_expires_at && (
-                <p className="mt-3 text-xs text-muted-foreground">
-                  Onay bitişi: {new Date(profile.approval_expires_at).toLocaleString("tr-TR")}
-                </p>
-              )}
-              {resource === "candidate" && (
-                <p
-                  className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-                    profile.is_looking_for_internship
-                      ? "bg-emerald-500/10 text-emerald-700"
-                      : "bg-amber-500/10 text-amber-700"
-                  }`}
-                >
-                  {profile.is_looking_for_internship
-                    ? "Stajyer Bul sayfasında görünür"
-                    : "Görünür değil · profilden Aktif Staj Arıyorum açılmalı"}
-                </p>
-              )}
-              {profile.rejection_reason && (
-                <p className="mt-3 rounded-lg bg-destructive/10 p-2.5 text-xs text-destructive">
-                  <strong>Red sebebi:</strong> {profile.rejection_reason}
-                </p>
-              )}
-              <div className="mt-4 flex gap-2 border-t border-border pt-4">
-                <button
-                  disabled={busy}
-                  onClick={() => void onApprove(resource, profile.id, "onaylandi")}
-                  className="flex-1 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700"
-                >
-                  <CheckCircle2 className="mr-1 inline size-4" />
-                  {days ? `${days} gün onayla` : "Onayla"}
-                </button>
-                <button
-                  disabled={busy}
-                  onClick={() => onReject({ resource, id: profile.id, name })}
-                  className="rounded-xl bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive"
-                >
-                  <XCircle className="mr-1 inline size-4" />
-                  Reddet
-                </button>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
     </section>
   );

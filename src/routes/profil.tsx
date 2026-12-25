@@ -276,10 +276,51 @@ function ProfilPage() {
     );
   }
 
+  const profileFields =
+    userRole === "isveren"
+      ? [companyName, sector, city, phone, about]
+      : [fullName, school, department, city, skills];
+  const profileCompletion = Math.round(
+    (profileFields.filter((value) => String(value || "").trim()).length / profileFields.length) *
+      100,
+  );
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
       <main className="flex-1 container-x py-10 max-w-3xl mx-auto space-y-8">
+        <section className="rounded-2xl border border-primary/20 bg-primary/5 p-5 shadow-sm">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                Profil kurulumu
+              </p>
+              <h2 className="mt-1 text-lg font-bold">
+                {profileCompletion === 100
+                  ? "Profilin hazır görünüyor"
+                  : `Profilini ${profileCompletion}% tamamladın`}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {userRole === "isveren"
+                  ? "Şirket bilgilerin ne kadar doluysa adayların güveni o kadar artar."
+                  : "Bölüm, şehir ve becerilerini doldur; işletmeler seni daha kolay bulsun."}
+              </p>
+            </div>
+            <span className="rounded-full bg-background px-3 py-1.5 text-sm font-bold text-primary">
+              {profileCompletion}%
+            </span>
+          </div>
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-background">
+            <div
+              className="h-full rounded-full bg-primary transition-all"
+              style={{ width: `${profileCompletion}%` }}
+            />
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Zorunlu alanlar: ad / şirket adı, bölüm veya sektör ve şehir. Kaydettiğinde profilin
+            inceleme kuyruğuna alınır.
+          </p>
+        </section>
         {userRole !== "isveren" && offers.length > 0 && (
           <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <h2 className="text-xl font-bold">Gelen Staj Teklifleri ({offers.length})</h2>
