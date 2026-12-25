@@ -44,6 +44,10 @@ const WAGE_2026 = {
   label: "Çalışma Bakanlığı 2026 asgari ücret hesabı",
   url: "https://www.csgb.gov.tr/poco-pages/asgari-ucret/",
 };
+const WAGE_2027 = {
+  label: "Çalışma ve Sosyal Güvenlik Bakanlığı 2027 asgari ücret duyurusu",
+  url: "https://www.csgb.gov.tr/tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/",
+};
 
 const PUBLICATION_DATES: Record<string, string> = {
   "stajin-ilk-gunu-ne-yapilir": "2026-08-18T09:00:00.000Z",
@@ -55,6 +59,7 @@ const PUBLICATION_DATES: Record<string, string> = {
   "mesem-maasi-yatmadi-ne-yapmaliyim": "2026-09-10T09:00:00.000Z",
   "mesem-nedir-kayit-sartlari-ve-egitim-sistemi": "2026-09-12T09:00:00.000Z",
   "2027-stajyer-maasi-ne-kadar-olacak": "2026-09-14T09:00:00.000Z",
+  "2027-asgari-ucret-mesem-maasi-belli-oldu": "2026-12-26T09:00:00.000Z",
 };
 
 const EDITORIAL_ADDENDA: Record<string, string> = {
@@ -521,20 +526,78 @@ const SEO_EXPANSION_POSTS: EditorialBlogPost[] = [
 export const STATIC_BLOG_POSTS: EditorialBlogPost[] = [
   ...SEO_EXPANSION_POSTS,
   post({
-    slug: "2027-mesem-maaslari-ne-kadar-olacak",
-    title: "2027 MESEM Maaşı 10.500 TL Olabilir! Sınıf Sınıf Hesaplama",
+    slug: "2027-asgari-ucret-mesem-maasi-belli-oldu",
+    title: "2027 Asgari Ücret Açıklandı: MESEM Maaşı Kaç TL Oldu?",
     excerpt:
-      "Net asgari ücret 35.000 TL olursa 9, 10 ve 11. sınıf MESEM öğrencileri yaklaşık 10.500 TL, 12. sınıf kalfalar 17.500 TL alabilir.",
+      "2027 net asgari ücret 36.521,10 TL oldu. Yüzde 30 ve yüzde 50 hesabıyla MESEM öğrencilerinin alabileceği taban ücretleri adım adım hesapladık.",
     category: "Sektör Haberleri",
-    seo_title: "2027 MESEM Maaşı 10.500 TL Olabilir!",
+    seo_title: "2027 Asgari Ücret ve MESEM Maaşı Kaç TL?",
     seo_description:
-      "2027 net asgari ücret 35 bin TL olursa MESEM maaşı kaç TL olur? 9, 10, 11 ve 12. sınıf için dikkat çeken tahmini hesaplama.",
+      "2027 asgari ücret 36.521,10 TL olarak açıklandı. MESEM öğrencisi yüzde 30 ve kalfa öğrenci yüzde 50 hesabıyla kaç TL alır? Güncel hesap.",
+    keywords: [
+      "2027 asgari ücret",
+      "2027 MESEM maaşı",
+      "MESEM maaşı kaç TL",
+      "çırak maaşı 2027",
+      "kalfa maaşı 2027",
+    ],
+    content: `Beklenen açıklama geldi. 1 Ocak 2027’den itibaren geçerli olacak net asgari ücret 36.521,10 TL olarak duyuruldu. Eski tahmin yazılarındaki 35 bin TL hesabı artık geride kaldı; MESEM için konuşulacak rakamı bu tutar üzerinden hesaplamak gerekiyor.
+
+> Kısa cevap: Net asgari ücretin yüzde 30’u 10.956,33 TL, yüzde 50’si 18.260,55 TL ediyor. Bunlar, mevcut MESEM oranları değişmediği varsayımıyla hesaplanan aylık taban tutarlardır.
+
+## 9, 10 ve 11. sınıf MESEM öğrencisi kaç TL alır?
+
+Yüzde 30 oranı uygulanmaya devam ederse hesap şöyle:
+
+**36.521,10 TL × 0,30 = 10.956,33 TL**
+
+Yani 9, 10 ve 11. sınıfta olup yüzde 30 tabanından ücret alan bir MESEM öğrencisi için aylık tutar 10.956,33 TL olur. İşletme bu tabanın üzerinde ödeme yapabilir. Yemek, yol veya ek destekler varsa toplam eline geçen para farklılaşır.
+
+## 12. sınıf kalfa öğrencinin maaşı ne kadar?
+
+Kalfalık yeterliliğini kazanmış ve yüzde 50 hesabına tabi öğrenci için:
+
+**36.521,10 TL × 0,50 = 18.260,55 TL**
+
+Bu da mevcut yüzde 50 kuralı aynı şekilde uygulanırsa 12. sınıf kalfa öğrencinin aylık tabanının 18.260,55 TL olacağı anlamına geliyor.
+
+## Bu rakam herkes için kesin mi?
+
+Asgari ücretin net tutarı resmî olarak açıklandı; fakat öğrencinin hangi orana tabi olduğu okul programına, sınıfına, kalfalık durumuna ve sözleşmesine göre kontrol edilmeli. MESEM’de ücretin hangi gün yatırılacağı ve ek ödemeler de sözleşmede yazmalı. “Maaşın tamamı devlet desteği” veya “her öğrenci aynı parayı alır” gibi paylaşımlar doğru bir genelleme değil.
+
+## 2026’ya göre ne kadar arttı?
+
+2026 net asgari ücret 28.075,50 TL idi. Yüzde 30 hesabı 8.422,65 TL, yüzde 50 hesabı 14.037,75 TL ediyordu. 2027 hesabında yüzde 30 tabanı 2.533,68 TL, yüzde 50 tabanı 4.222,80 TL yükselmiş oldu.
+
+Son söz: İşletmenden ödeme gününü ve oranını yazılı iste, okul koordinatörünün bildirdiği güncel kuralla karşılaştır. Bir eksik ödeme varsa dekontu ve sözleşmeni saklayıp önce okulundaki yetkiliyle görüş.`,
+    sources: [WAGE_2027, WAGE_2026, MEB_RATES],
+    faqs: [
+      {
+        question: "2027 MESEM maaşı kaç TL oldu?",
+        answer:
+          "Mevcut yüzde 30 oranı üzerinden 10.956,33 TL; yüzde 50 oranı üzerinden 18.260,55 TL hesaplanıyor. Öğrencinin kendi oranı sözleşme ve okul programından doğrulanmalı.",
+      },
+      {
+        question: "2027 asgari ücret ne kadar?",
+        answer: "1 Ocak 2027’den itibaren net asgari ücret 36.521,10 TL olarak açıklandı.",
+      },
+    ],
+  }),
+  post({
+    slug: "2027-mesem-maaslari-ne-kadar-olacak",
+    title: "2027 MESEM Maaşı Kaç TL? Güncel Resmî Rakamla Sınıf Sınıf Hesaplama",
+    excerpt:
+      "2027 net asgari ücret 36.521,10 TL oldu. 9, 10 ve 11. sınıf MESEM öğrencileri için yüzde 30, 12. sınıf kalfalar için yüzde 50 hesabı.",
+    category: "Sektör Haberleri",
+    seo_title: "2027 MESEM Maaşı Kaç TL? Güncel Hesap",
+    seo_description:
+      "2027 net asgari ücret 36.521,10 TL oldu. MESEM maaşını yüzde 30 ve yüzde 50 oranlarıyla sınıf sınıf hesapladık.",
     keywords: ["2027 MESEM maaşı", "MESEM ücretleri", "çırak maaşı 2027", "kalfa maaşı 2027"],
-    content: `2027 yılında net asgari ücretin yaklaşık 35.000 TL olması senaryosu gerçekleşirse MESEM öğrencilerinin maaşı da ciddi şekilde artabilir. Bugünkü yüzde 30 ve yüzde 50 kuralları devam ederse 9, 10 ve 11. sınıf öğrencileri yaklaşık 10.500 TL, 12. sınıftaki kalfalar ise yaklaşık 17.500 TL alabilir.
+    content: `Bu yazı ilk yayımlandığında 35.000 TL üzerinden bir tahmin yapmıştık. Asgari ücret açıklandı ve hesap artık güncellendi: 1 Ocak 2027’den itibaren net tutar 36.521,10 TL. Mevcut yüzde 30 ve yüzde 50 kuralları uygulanırsa 9, 10 ve 11. sınıf öğrencileri 10.956,33 TL, 12. sınıftaki kalfalar 18.260,55 TL taban hesabına ulaşır.
 
-> Hızlı cevap: 35.000 TL net asgari ücret senaryosunda 9-11. sınıf MESEM maaşı 10.500 TL, 12. sınıf kalfa maaşı 17.500 TL olabilir.
+> Hızlı cevap: 2027 net asgari ücret 36.521,10 TL. Yüzde 30 hesabı 10.956,33 TL, yüzde 50 hesabı 18.260,55 TL.
 
-2027 MESEM maaşı henüz resmî olarak açıklanmadı. Buradaki 35.000 TL, hesaplamayı göstermek için kullanılan tahmini bir senaryodur; kesinleşmiş asgari ücret değildir.
+Asgari ücretin net tutarı resmî olarak açıklandı. MESEM’de öğrencinin hangi orana tabi olduğu ise sınıf, kalfalık durumu, program ve sözleşme üzerinden kontrol edilmeli.
 
 ## 2027 MESEM maaşı sınıfa göre kaç TL olabilir?
 
@@ -543,7 +606,7 @@ export const STATIC_BLOG_POSTS: EditorialBlogPost[] = [
 - 11. sınıf MESEM öğrencisi: Yaklaşık 10.500 TL
 - 12. sınıf kalfalık yeterliliği bulunan öğrenci: Yaklaşık 17.500 TL
 
-Bu hesapta 35.000 TL'nin yüzde 30'u 10.500 TL, yüzde 50'si 17.500 TL'dir. İşletme yasal tabandan daha fazla ödeme yapabilir.
+Bu güncel hesapta 36.521,10 TL'nin yüzde 30'u 10.956,33 TL, yüzde 50'si 18.260,55 TL'dir. İşletme yasal tabandan daha fazla ödeme yapabilir.
 
 ## Neden maaşlar sınıfa göre değişiyor?
 
@@ -551,7 +614,7 @@ Millî Eğitim Bakanlığının açıkladığı mevcut uygulamada 9, 10 ve 11. s
 
 ## 2026'dan 2027'ye ne kadar artış olabilir?
 
-Çalışma ve Sosyal Güvenlik Bakanlığına göre 2026 net asgari ücret 28.075,50 TL'dir. Buna göre 2026'da yüzde 30 hesabı 8.422,65 TL, yüzde 50 hesabı 14.037,75 TL'dir. Net asgari ücret 2027'de 35.000 TL olursa:
+Çalışma ve Sosyal Güvenlik Bakanlığına göre 2026 net asgari ücret 28.075,50 TL'dir. Buna göre 2026'da yüzde 30 hesabı 8.422,65 TL, yüzde 50 hesabı 14.037,75 TL'dir. 2027'deki yeni tutarla:
 
 - 9-11. sınıf için aylık artış yaklaşık 2.077 TL olabilir.
 - 12. sınıf kalfalar için aylık artış yaklaşık 3.462 TL olabilir.
@@ -562,7 +625,7 @@ Millî Eğitim Bakanlığının açıkladığı mevcut uygulamada 9, 10 ve 11. s
 - Yüzde 25 artarsa yaklaşık 35.094,38 TL olur; yüzde 30 karşılığı yaklaşık 10.528,31 TL, yüzde 50 karşılığı yaklaşık 17.547,19 TL olur.
 - Yüzde 30 artarsa 36.498,15 TL olur; yüzde 30 karşılığı 10.949,45 TL, yüzde 50 karşılığı 18.249,08 TL olur.
 
-> Bu rakamlar yalnızca hesap örneğidir. 2027 asgari ücreti ve MESEM ücretleri henüz kesinleşmedi.
+> Bu rakamlar mevcut oranlarla yapılmış hesaplamadır. Öğrencinin kendi sözleşmesindeki oran ve ödeme günü okuldan doğrulanmalıdır.
 
 ## Kesin 2027 MESEM ücreti ne zaman belli olur?
 
@@ -574,7 +637,7 @@ Son güncelleme: 15 Eylül 2026. Resmî tutar açıklandığında bu yazı günc
       {
         question: "2027 MESEM maaşı belli oldu mu?",
         answer:
-          "Hayır. 15 Eylül 2026 itibarıyla 2027 net asgari ücret ve kesin MESEM taban ücretleri açıklanmadı.",
+          "2027 net asgari ücret 36.521,10 TL olarak açıklandı. Mevcut oranlarla yüzde 30 hesabı 10.956,33 TL, yüzde 50 hesabı 18.260,55 TL'dir.",
       },
       {
         question: "MESEM maaşı nasıl hesaplanır?",
@@ -585,27 +648,27 @@ Son güncelleme: 15 Eylül 2026. Resmî tutar açıklandığında bu yazı günc
   }),
   post({
     slug: "2027-stajyer-maasi-ne-kadar-olacak",
-    title: "2027 Stajyer Maaşı 10.500 TL Olabilir mi? Yeni Ücret Hesabı",
+    title: "2027 Stajyer Maaşı Kaç TL? Güncel Ücret Hesabı",
     excerpt:
-      "Net asgari ücret 35.000 TL olursa yüzde 30 üzerinden ücret alan öğrenciler yaklaşık 10.500 TL staj maaşı alabilir.",
+      "2027 net asgari ücret 36.521,10 TL oldu. Yüzde 30 üzerinden hesaplanan öğrenci staj ücretinin güncel karşılığı 10.956,33 TL.",
     category: "Sektör Haberleri",
-    seo_title: "2027 Stajyer Maaşı 10.500 TL Olabilir mi?",
+    seo_title: "2027 Stajyer Maaşı Kaç TL? Güncel Hesap",
     seo_description:
-      "2027 net asgari ücret 35 bin TL olursa stajyer maaşı kaç TL olur? Yüzde 30 hesabı, öğrenci türleri ve tahmini yeni ücret.",
+      "2027 net asgari ücret 36.521,10 TL oldu. Stajyer maaşında yüzde 30 hesabı, öğrenci türleri ve sözleşme ayrıntıları.",
     keywords: ["2027 stajyer maaşı", "staj ücreti 2027", "zorunlu staj maaşı", "staj parası"],
-    content: `2027 net asgari ücretinin 35.000 TL olduğu bir senaryoda, ücreti net asgari ücretin yüzde 30'u üzerinden hesaplanan öğrenciler yaklaşık 10.500 TL alabilir. Yüzde 50 oranına tabi kalfa öğrenciler için bu tutar yaklaşık 17.500 TL'ye çıkabilir.
+    content: `2027 net asgari ücret 36.521,10 TL olarak açıklandı. Ücreti net asgari ücretin yüzde 30'u üzerinden hesaplanan öğrenci için karşılığı 10.956,33 TL. Yüzde 50 oranına tabi kalfa öğrenciler için bu tutar 18.260,55 TL'ye çıkıyor.
 
-> Kısa hesap: 35.000 × yüzde 30 = 10.500 TL. 35.000 × yüzde 50 = 17.500 TL.
+> Kısa hesap: 36.521,10 × yüzde 30 = 10.956,33 TL. 36.521,10 × yüzde 50 = 18.260,55 TL.
 
-Bu rakamlar dikkat çeken bir 2027 senaryosudur. Asgari ücret henüz resmî olarak açıklanmadığı için kesin staj maaşı olarak değerlendirilmemelidir.
+Bu hesap net asgari ücretin resmî tutarı üzerinden yapılmıştır. Ancak her stajyerin aynı orana tabi olduğu düşünülmemeli; zorunlu stajın türü, okul programı ve sözleşme kontrol edilmelidir.
 
 ## 2027'de kim yaklaşık 10.500 TL alabilir?
 
-Ücret hesabı yüzde 30 tabanına bağlı olan mesleki eğitim öğrencileri, net asgari ücret 35.000 TL olursa yaklaşık 10.500 TL alabilir. Ancak MESEM, mesleki ve teknik ortaöğretim, üniversite zorunlu stajı ve isteğe bağlı staj aynı kurallara tabi değildir.
+Ücret hesabı yüzde 30 tabanına bağlı olan mesleki eğitim öğrencileri, yeni net asgari ücret üzerinden 10.956,33 TL alabilir. Ancak MESEM, mesleki ve teknik ortaöğretim, üniversite zorunlu stajı ve isteğe bağlı staj aynı kurallara tabi değildir.
 
 ## 12. sınıf kalfa öğrenciler ne kadar alabilir?
 
-Mevcut yüzde 50 kuralı devam ederse ve net asgari ücret 35.000 TL olursa kalfalık yeterliliğini kazanmış 12. sınıf MESEM öğrencisinin taban ücreti yaklaşık 17.500 TL olabilir.
+Mevcut yüzde 50 kuralı uygulanırsa kalfalık yeterliliğini kazanmış 12. sınıf MESEM öğrencisinin taban ücreti 18.260,55 TL olur.
 
 ## Her stajyer aynı maaşı mı alacak?
 
@@ -613,8 +676,8 @@ Hayır. Öğrencinin programı, sınıfı, sözleşmesi ve iş yerinin uygulamas
 
 ## Kesin rakam ne zaman ortaya çıkacak?
 
-2027 net asgari ücreti açıklandığında programına uygulanan oranla çarpılarak kesin taban hesaplanabilir. Resmî açıklamaları, MEB duyurularını ve okulunun bildirimlerini takip et.`,
-    sources: [WAGE_2026, MEB_RATES],
+Programına uygulanan oranı net asgari ücretle çarparak taban hesabı yapabilirsin. Resmî açıklamaları, MEB duyurularını ve okulunun bildirimlerini takip et.`,
+    sources: [WAGE_2027, WAGE_2026, MEB_RATES],
   }),
   post({
     slug: "mesem-nedir-kayit-sartlari-ve-egitim-sistemi",
