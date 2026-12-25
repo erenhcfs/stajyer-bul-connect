@@ -196,21 +196,28 @@ export async function handleAdminRequest(request: Request): Promise<Response | n
     const db = serviceClient();
     if (path === "/api/admin-data") {
       if (request.method === "GET") {
-        const [employers, candidates, listings, settings, forumTopics] = await Promise.all([
-          db
-            .from("profiles")
-            .select("*")
-            .eq("role", "isveren")
-            .order("created_at", { ascending: false }),
-          db
-            .from("profiles")
-            .select("*")
-            .in("role", ["stajyer", "ogrenci"])
-            .order("created_at", { ascending: false }),
-          db.from("job_listings").select("*").order("created_at", { ascending: false }),
-          db.from("platform_settings").select("*").eq("id", true).single(),
-          db.from("forum_topics").select("*").order("created_at", { ascending: false }),
-        ]);
+        const [employers, candidates, listings, settings, forumTopics, analytics] =
+          await Promise.all([
+            db
+              .from("profiles")
+              .select("*")
+              .eq("role", "isveren")
+              .order("created_at", { ascending: false }),
+            db
+              .from("profiles")
+              .select("*")
+              .in("role", ["stajyer", "ogrenci"])
+              .order("created_at", { ascending: false }),
+            db.from("job_listings").select("*").order("created_at", { ascending: false }),
+            db.from("platform_settings").select("*").eq("id", true).single(),
+            db.from("forum_topics").select("*").order("created_at", { ascending: false }),
+            db
+              .from("site_daily_analytics")
+              .select("day,path,views,updated_at")
+              .order("day", { ascending: false })
+              .order("views", { ascending: false })
+              .limit(500),
+          ]);
         if (employers.error) throw employers.error;
         if (candidates.error) throw candidates.error;
         if (listings.error) throw listings.error;
@@ -218,6 +225,8 @@ export async function handleAdminRequest(request: Request): Promise<Response | n
         if (forumTopics.error && !forumMissing) throw forumTopics.error;
         const settingsMissing = settings.error?.code === "PGRST205";
         if (settings.error && !settingsMissing) throw settings.error;
+        const analyticsMissing = analytics.error?.code === "PGRST205";
+        if (analytics.error && !analyticsMissing) throw analytics.error;
         return json({
           employers: employers.data,
           candidates: candidates.data,
@@ -231,6 +240,8 @@ export async function handleAdminRequest(request: Request): Promise<Response | n
               applications_enabled: true,
             } as const),
           database_setup_required: settingsMissing,
+          site_analytics: analyticsMissing ? [] : analytics.data,
+          site_analytics_setup_required: analyticsMissing,
         });
       }
       const body = (await request.json()) ?? {};

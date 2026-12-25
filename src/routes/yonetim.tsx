@@ -45,6 +45,7 @@ type ForumTopicAdmin = {
   status: string;
   created_at: string;
 };
+type SiteAnalyticsRow = { day: string; path: string; views: number; updated_at?: string };
 type RejectTarget = { resource: "candidate" | "employer"; id: string; name: string };
 const initialSettings: PlatformSettings = {
   candidate_approval_days: 10,
@@ -90,6 +91,8 @@ function YonetimPage() {
   const [candidates, setCandidates] = useState<Profile[]>([]);
   const [listings, setListings] = useState<JobListing[]>([]);
   const [forumTopics, setForumTopics] = useState<ForumTopicAdmin[]>([]);
+  const [siteAnalytics, setSiteAnalytics] = useState<SiteAnalyticsRow[]>([]);
+  const [analyticsSetupRequired, setAnalyticsSetupRequired] = useState(false);
   const [settings, setSettings] = useState<PlatformSettings>(initialSettings);
   const [databaseSetupRequired, setDatabaseSetupRequired] = useState(false);
   const [rejectTarget, setRejectTarget] = useState<RejectTarget | null>(null);
@@ -106,6 +109,8 @@ function YonetimPage() {
       setCandidates(data.candidates || []);
       setListings(data.listings || []);
       setForumTopics(data.forum_topics || []);
+      setSiteAnalytics(data.site_analytics || []);
+      setAnalyticsSetupRequired(data.site_analytics_setup_required === true);
       setSettings(data.settings || initialSettings);
       setDatabaseSetupRequired(data.database_setup_required === true);
     } catch (error) {
@@ -177,6 +182,22 @@ function YonetimPage() {
     const recentListings = [...listings]
       .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
       .slice(0, 5);
+    const today = new Date().toISOString().slice(0, 10);
+    const todayViews = siteAnalytics
+      .filter((row) => row.day === today)
+      .reduce((sum, row) => sum + Number(row.views || 0), 0);
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 6);
+    cutoff.setHours(0, 0, 0, 0);
+    const last7Views = siteAnalytics
+      .filter((row) => new Date(`${row.day}T00:00:00`).getTime() >= cutoff.getTime())
+      .reduce((sum, row) => sum + Number(row.views || 0), 0);
+    const totalViews = siteAnalytics.reduce((sum, row) => sum + Number(row.views || 0), 0);
+    const pageMap = new Map<string, number>();
+    for (const row of siteAnalytics) {
+      pageMap.set(row.path, (pageMap.get(row.path) || 0) + Number(row.views || 0));
+    }
+    const topPages = [...pageMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
     return {
       approvedEmployers,
       rejectedProfiles,
@@ -185,12 +206,17 @@ function YonetimPage() {
       recentProfiles,
       recentListings,
       complete,
+      todayViews,
+      last7Views,
+      totalViews,
+      topPages,
     };
   }, [
     candidates,
     employers,
     forumTopics,
     listings,
+    siteAnalytics,
     stats.pendingCandidates,
     stats.pendingEmployers,
   ]);
@@ -582,6 +608,104 @@ function YonetimPage() {
                     </div>
                   </section>
                 </div>
+
+                <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="flex items-center gap-2 text-lg font-bold">
+                        <BarChart3 className="size-5 text-primary" /> Site görüntülemeleri
+                      </h2>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Ziyaretçi IP’si veya kullanıcı bilgisi saklanmadan günlük toplamlar tutulur.
+                      </p>
+                    </div>
+                    {analyticsSetupRequired && (
+                      <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700">
+                        Migration gerekli
+                      </span>
+                    )}
+                  </div>
+                  {analyticsSetupRequired ? (
+                    <p className="mt-4 rounded-xl bg-amber-500/10 p-4 text-sm text-amber-800">
+                      Görüntüleme takibini açmak için Supabase SQL Editor’da
+                      <code className="mx-1 font-semibold">20261213000000_site_analytics.sql</code>
+                      dosyasını bir kez çalıştır.
+                    </p>
+                  ) : (
+                    <>
+                      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                        <Metric label="Toplam kayıtlı görüntüleme" value={analytics.totalViews} />
+                        <Metric label="Son 7 gün" value={analytics.last7Views} />
+                        <Metric label="Bugün" value={analytics.todayViews} />
+                      </div>
+                      <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1fr]">
+                        <div>
+                          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                            En çok ziyaret edilen sayfalar
+                          </p>
+                          <div className="space-y-2">
+                            {analytics.topPages.length === 0 ? (
+                              <p className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
+                                Henüz görüntüleme kaydı yok.
+                              </p>
+                            ) : (
+                              analytics.topPages.map(([path, views]) => (
+                                <div
+                                  key={path}
+                                  className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5 text-sm"
+                                >
+                                  <span className="truncate font-medium">{path}</span>
+                                  <b className="shrink-0 text-primary">{views}</b>
+                                </div>
+                              ))
+                            )}
+                          </div>
+                        </div>
+                        <div>
+                          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                            Günlük trend
+                          </p>
+                          <div className="flex h-28 items-end gap-1 rounded-xl bg-muted/30 p-3">
+                            {Array.from({ length: 7 }, (_, index) => {
+                              const date = new Date();
+                              date.setDate(date.getDate() - (6 - index));
+                              const day = date.toISOString().slice(0, 10);
+                              const views = siteAnalytics
+                                .filter((row) => row.day === day)
+                                .reduce((sum, row) => sum + Number(row.views || 0), 0);
+                              const max = Math.max(
+                                1,
+                                ...Array.from({ length: 7 }, (_, offset) => {
+                                  const d = new Date();
+                                  d.setDate(d.getDate() - (6 - offset));
+                                  const key = d.toISOString().slice(0, 10);
+                                  return siteAnalytics
+                                    .filter((row) => row.day === key)
+                                    .reduce((sum, row) => sum + Number(row.views || 0), 0);
+                                }),
+                              );
+                              return (
+                                <div
+                                  key={day}
+                                  className="group flex h-full flex-1 flex-col items-center justify-end gap-1"
+                                >
+                                  <div
+                                    title={`${day}: ${views} görüntüleme`}
+                                    className="w-full rounded-t bg-primary/80 transition hover:bg-primary"
+                                    style={{ height: `${Math.max(4, (views / max) * 100)}%` }}
+                                  />
+                                  <span className="text-[9px] text-muted-foreground">
+                                    {day.slice(8)}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </section>
 
                 <div className="grid gap-5 lg:grid-cols-2">
                   <RecentProfiles

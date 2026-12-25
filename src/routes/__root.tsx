@@ -192,6 +192,8 @@ function RootShell({ children }: { children: ReactNode }) {
       page_location: window.location.href,
       send_page_view: true,
     });
+    // Keep a small first-party aggregate for /yonetim. No IP, user id or full URL is stored.
+    void supabase.rpc("record_site_view", { view_path: pathname }).then(() => undefined);
   }, [adConsent, pathname]);
 
   const chooseConsent = (value: "accepted" | "rejected") => {
