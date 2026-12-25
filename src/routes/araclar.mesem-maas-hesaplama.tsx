@@ -14,7 +14,7 @@ export const Route = createFileRoute("/araclar/mesem-maas-hesaplama")({
       {
         name: "description",
         content:
-          "Net asgari ücret tutarına göre 9, 10, 11 ve 12. sınıf MESEM ücretini yüzde 30 ve yüzde 50 oranlarıyla hesaplayın.",
+          "2027 net asgari ücret 36.521,10 TL üzerinden 9, 10, 11 ve 12. sınıf MESEM ücretini yüzde 30 ve yüzde 50 oranlarıyla hesaplayın.",
       },
     ],
     scripts: [
@@ -42,7 +42,7 @@ const money = new Intl.NumberFormat("tr-TR", {
 });
 
 function MesemCalculatorPage() {
-  const [wage, setWage] = useState("28075.50");
+  const [wage, setWage] = useState("36521.10");
   const parsed = Number(wage.replace(",", "."));
   const valid = Number.isFinite(parsed) && parsed > 0 && parsed < 1_000_000;
 
@@ -79,6 +79,9 @@ function MesemCalculatorPage() {
             </div>
             <p id="wage-help" className="mt-2 text-xs text-muted-foreground">
               Ondalık ayırıcı olarak nokta veya virgül kullanabilirsiniz.
+            </p>
+            <p className="mt-3 rounded-xl bg-primary/10 px-4 py-3 text-sm font-medium text-primary">
+              2027 güncel net asgari ücret: <strong>36.521,10 TL</strong>
             </p>
 
             {valid ? (
@@ -122,9 +125,9 @@ function MesemCalculatorPage() {
             <div className="not-prose mt-6 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm leading-6">
               <Info className="mt-0.5 size-5 shrink-0 text-amber-700" />
               <p>
-                Gelecek yıl için henüz açıklanmamış bir asgari ücret yazarsanız sonuç yalnızca
-                senaryodur. Kesin tutarı okulunuzdan, sözleşmenizden ve resmî kurumlardan
-                doğrulayın.
+                Araç, girilen net tutarın yüzde 30 ve yüzde 50 karşılığını gösterir. 2027 için
+                kullanılan 36.521,10 TL resmî net asgari ücrettir; öğrencinin kendi oranını ve ödeme
+                koşullarını okulundan ve sözleşmesinden ayrıca doğrulaması gerekir.
               </p>
             </div>
             <h2>Temel kaynaklar</h2>
